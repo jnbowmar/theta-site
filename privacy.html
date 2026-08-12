@@ -20,9 +20,10 @@
 </head>
 <body>
 <h1>Theta — Privacy Policy</h1>
-<p class="updated">Last updated: August 10, 2026</p>
+<p class="updated">Last updated: August 11, 2026</p>
 
 <p>Theta is an options income tracker for premium sellers. It was built privacy-first: there is no Theta account, no Theta server, and no analytics. Your trades never leave your phone. This policy explains exactly what the app does with data — which is very little.</p>
+<p>Out of the box, Theta makes <strong>no network requests at all</strong>. There is exactly one optional feature that does, and only after you switch it on — see <a href="#dividend-check">the dividend check</a> below.</p>
 
 <h2>Information we collect</h2>
 <p><strong>None from your trading.</strong> Theta has no backend of its own. We, the developers, do not receive, store, or have any access to your trades, positions, imported files, or how you use the app. There is nothing for us to collect because that data never travels to us.</p>
@@ -34,8 +35,14 @@
   <li><strong>Your trades and settlements</strong> — whether typed in by hand or imported from a broker CSV — are stored locally so the app can compute your income, wheels, and history.</li>
   <li><strong>Imported CSV files</strong> are read on your device to create those records; the file itself is not uploaded anywhere.</li>
   <li><strong>App settings</strong>, and a small summary shared with the home-screen widget through a private App Group container on your device.</li>
+  <li><strong>Cached dividend dates</strong>, if you enable the dividend check described below.</li>
 </ul>
 <p>Deleting the app removes all of this from your device.</p>
+
+<h2 id="dividend-check">The dividend check (optional, off by default)</h2>
+<p>Theta can warn you when a short call sits in front of a dividend — the situation where an in-the-money call is often exercised early to capture the payout, costing you the shares and the dividend. Working that out needs to know when the company pays, which is public information Theta has to go and ask for.</p>
+<p>This feature is <strong>off until you turn it on</strong>, in Alerts. While it is off, Theta makes no network requests whatsoever.</p>
+<p>When it is on, the app sends <strong>the ticker symbols you hold short calls on</strong> — and nothing else — to Yahoo Finance over HTTPS, to read those companies' published dividend history and current share price. Your strikes, contract counts, premiums, income, and everything else you have entered are <strong>never</strong> included. The provider sees only which symbols were asked about, in the same way it would if you looked those companies up on its website. We receive nothing; there is still no Theta server. Results are cached on your device so the same symbol is asked about at most twice a day, and turning the feature off discards them.</p>
 
 <h2 id="subscriptions">Subscriptions</h2>
 <p>Theta Pro is an auto-renewing subscription. Purchases are processed by <strong>Apple</strong> through the App Store using Apple's own StoreKit framework; we never see or handle your payment details, and no third-party subscription service is involved. Your subscription status is read directly from Apple on your device.</p>
@@ -48,7 +55,7 @@
 <p>Theta contains no advertising, no third-party analytics or tracking SDKs, no cross-app tracking, and no data brokers. Nothing you do in the app is sold or used for advertising or measurement, so the app shows no App Tracking Transparency prompt.</p>
 
 <h2>Security</h2>
-<p>Your data stays on your device, protected by your device's own security (passcode, Face ID, Touch ID). Subscription requests to Apple use HTTPS.</p>
+<p>Your data stays on your device, protected by your device's own security (passcode, Face ID, Touch ID). Subscription requests to Apple, and dividend lookups if you enable them, use HTTPS.</p>
 
 <h2>Not financial advice</h2>
 <p>Theta is a tracking and analytics tool. It does not connect to your brokerage, place trades, or provide investment, tax, or financial advice. Figures shown are for your own record-keeping and are not a tax document.</p>
